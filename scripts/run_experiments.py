@@ -17,10 +17,10 @@ import oracle_check as oc
 
 CSV_FIELDS = [
     "experiment", "query", "plan_id", "plan_desc", "dataset_id", "seed", "scale",
-    "key_dist", "zipf_theta", "corr", "order", "B", "run", "time_ms", "page_reads",
-    "page_writes", "reads_base", "reads_index", "reads_temp", "writes_temp",
-    "buffer_hits", "tuples_out", "checksum", "est_io", "est_out_rows",
-    "ghj_overflow_partitions", "oracle_ok", "x_value",
+    "key_dist", "zipf_theta", "corr", "order", "B", "run", "time_ms", "time_min_ms",
+    "time_max_ms", "page_reads", "page_writes", "reads_base", "reads_index", "reads_temp",
+    "writes_temp", "buffer_hits", "tuples_out", "checksum", "est_io", "est_out_rows",
+    "ghj_overflow_partitions", "oracle_ok", "x_value", "panel",
 ]
 
 DATASET_FIELDS = ["scale", "seed", "key_dist", "zipf_theta", "corr", "order", "cluster_by"]
@@ -33,6 +33,15 @@ QUERY_FLAGS = {
            "color", "d1", "d2", "h"],
     "qd": ["join_order", "method1", "method2", "pushdown", "buffer_pages", "rmin", "amax",
            "color", "d1", "d2"],
+}
+
+# Fields that actually affect which rows the query returns (used to key the oracle cache).
+# join_order/method1/method2/pushdown/buffer_pages change the plan, not the result set.
+ORACLE_KEY_FIELDS = {
+    "qa": ["rmin", "dmin"],
+    "qb": ["rmin", "amax", "color", "d1", "d2"],
+    "qc": ["rmin", "amax", "color", "d1", "d2", "h"],
+    "qd": ["rmin", "amax", "color", "d1", "d2"],
 }
 
 def run_query_qa(run_query_bin, data_dir, method, buffer_pages, rmin, dmin):
@@ -198,7 +207,10 @@ def plan_label(params):
     if "label" in params:
         return params["label"]
     if "method1" in params:
-        return f"{params['method1']}+{params['method2']}"
+        base = f"{params['method1']}+{params['method2']}"
+        if "join_order" in params:
+            return f"{base} ({params['join_order']})"
+        return base
     return str(params.get("method", "?"))
 
 def run_phase9(config):
@@ -207,9 +219,9 @@ def run_phase9(config):
     data_root = config.get("data_root", f"data/{config['experiment']}")
     results_path = config.get("results_csv", f"results/{config['experiment']}.csv")
     figures_dir = config.get("figures_dir", "figures")
-    query = config["query"]
-    flags = QUERY_FLAGS[query]
-    repeats = config.get("repeats", 5)
+    default_query = config.get("query")
+    repeats = config.get("repeats", 9)
+    allow_empty = config.get("allow_empty", False)
 
     os.makedirs(os.path.dirname(results_path) or ".", exist_ok=True)
     os.makedirs(figures_dir, exist_ok=True)
@@ -224,6 +236,8 @@ def run_phase9(config):
     x_field = config.get("x_field", "B")
 
     for point_idx, point in enumerate(config["points"]):
+        query = point.get("query", default_query)
+        flags = QUERY_FLAGS[query]
         base = {**dataset_defaults, **query_defaults, **point}
         key = dataset_key(base)
         if key not in dataset_cache:
@@ -233,21 +247,30 @@ def run_phase9(config):
             dataset_cache[key] = (data_dir, dataset_id)
         data_dir, dataset_id = dataset_cache[key]
 
-        if data_dir not in oracle_cache:
+        oracle_key = (data_dir, tuple(base.get(f) for f in ORACLE_KEY_FIELDS[query]))
+        if oracle_key not in oracle_cache:
             if query == "qa":
-                oracle_cache[data_dir] = oc.oracle_qa(data_dir, base["rmin"], base["dmin"])
+                oracle_cache[oracle_key] = oc.oracle_qa(data_dir, base["rmin"], base["dmin"])
             elif query == "qc":
-                oracle_cache[data_dir] = oc.oracle_qc(data_dir, base["rmin"], base["amax"],
-                                                       base["color"], base["d1"], base["d2"],
-                                                       base.get("h", 0))
+                oracle_cache[oracle_key] = oc.oracle_qc(data_dir, base["rmin"], base["amax"],
+                                                         base["color"], base["d1"], base["d2"],
+                                                         base.get("h", 0))
             elif query == "qd":
                 _, rows, checksum = oc.oracle_qd(data_dir, base["rmin"], base["amax"],
                                                   base["color"], base["d1"], base["d2"])
-                oracle_cache[data_dir] = (rows, checksum)
+                oracle_cache[oracle_key] = (rows, checksum)
             else:
-                oracle_cache[data_dir] = oc.oracle_qb(data_dir, base["rmin"], base["amax"],
-                                                       base["color"], base["d1"], base["d2"])
-        oracle_rows, oracle_checksum = oracle_cache[data_dir]
+                oracle_cache[oracle_key] = oc.oracle_qb(data_dir, base["rmin"], base["amax"],
+                                                         base["color"], base["d1"], base["d2"])
+        oracle_rows, oracle_checksum = oracle_cache[oracle_key]
+        if oracle_rows == 0 and not allow_empty:
+            raise ValueError(
+                f"{config['experiment']}: point={point_idx} ({query}) with constants "
+                f"{dict(zip(ORACLE_KEY_FIELDS[query], oracle_key[1]))} on dataset {dataset_id} "
+                f"returns 0 rows from the oracle, so the engine check would trivially pass on "
+                f"empty-vs-empty. Pick different constants, or set \"allow_empty\": true in "
+                f"the config if this is intentional."
+            )
 
         methods = point.get("methods", default_methods)
         variants = [{}] if methods is None else [
@@ -265,6 +288,8 @@ def run_phase9(config):
                 if run_idx > 0:
                     timings.append(last["time_ms"])
             median_time = statistics.median(timings)
+            min_time = min(timings)
+            max_time = max(timings)
 
             oracle_ok = last["tuples_out"] == oracle_rows and last["checksum"] == oracle_checksum
             if query == "qd" and last["order_ok"] is False:
@@ -278,7 +303,8 @@ def run_phase9(config):
                 "zipf_theta": base.get("zipf_theta", 1.0), "corr": base.get("corr", 0.0),
                 "order": base.get("order", "random"), "B": base.get("buffer_pages"),
                 "run": point_idx,
-                "time_ms": median_time, "page_reads": last["page_reads"],
+                "time_ms": median_time, "time_min_ms": min_time, "time_max_ms": max_time,
+                "page_reads": last["page_reads"],
                 "page_writes": last["page_writes"], "reads_base": last["reads_base"],
                 "reads_index": last["reads_index"], "reads_temp": last["reads_temp"],
                 "writes_temp": last["writes_temp"], "buffer_hits": last["buffer_hits"],
@@ -286,7 +312,8 @@ def run_phase9(config):
                 "est_io": last["est_io"], "est_out_rows": last["est_out_rows"],
                 "ghj_overflow_partitions": last["ghj_overflow_partitions"],
                 "oracle_ok": oracle_ok,
-                "x_value": params.get(x_field, base.get(x_field)),
+                "x_value": point.get("x_value", params.get(x_field, base.get(x_field))),
+                "panel": point.get("panel", "default"),
             }
             all_rows.append(row)
             print(f"[{'OK' if oracle_ok else 'MISMATCH'}] point={point_idx} plan={label} "
@@ -299,7 +326,13 @@ def run_phase9(config):
         writer.writerows(all_rows)
     print(f"\nResults written to {results_path}")
 
-    mp.plot_experiment(config["experiment"], all_rows, config.get("x_label", x_field), figures_dir)
+    if config["experiment"] == "e1":
+        mp.plot_e1_grid(all_rows, figures_dir)
+    elif config["experiment"] == "e2":
+        mp.plot_e2_bars(all_rows, figures_dir)
+    else:
+        mp.plot_experiment(config["experiment"], all_rows, config.get("x_label", x_field),
+                            figures_dir)
 
     all_ok = all(r["oracle_ok"] for r in all_rows)
     print(f"All oracle checks passed: {all_ok}")

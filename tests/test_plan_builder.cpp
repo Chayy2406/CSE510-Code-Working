@@ -100,8 +100,10 @@ TEST_MAIN_BEGIN
   std::set<std::string> methods_seen;
   int plan_count = 0;
 
+  const std::vector<std::string> pushdowns = {"off", "left", "right", "both"};
+
   for (const std::string& order : orders) {
-    for (bool pushdown : {true, false}) {
+    for (const std::string& pushdown : pushdowns) {
       for (const std::string& method1 : methods) {
         for (const std::string& method2 : methods) {
           ++plan_count;

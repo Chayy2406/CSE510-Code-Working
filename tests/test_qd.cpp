@@ -106,7 +106,7 @@ TEST_MAIN_BEGIN
         builder.BindIndex("B", "B.bid", &b_index);
 
         auto tree =
-            BuildQBPlan(order, method1, method2,  true, kRmin, kAmax, kColor, kD1, kD2);
+            BuildQBPlan(order, method1, method2, "both", kRmin, kAmax, kColor, kD1, kD2);
         Operator* top = builder.Build(*tree);
 
         bool free_order = (order == "order2" && method2 == "smj");

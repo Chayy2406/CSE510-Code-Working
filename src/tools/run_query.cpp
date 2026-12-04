@@ -189,6 +189,8 @@ int RunQA(int argc, char** argv) {
       if (ranked[i].first == method) rank = static_cast<int>(i) + 1;
     }
 
+    std::cout << "SQL: SELECT S.sid, S.rating, R.bid, R.day FROM S JOIN R ON S.sid = R.sid "
+                 "WHERE S.rating > " << rmin << " AND R.day >= " << dmin << "\n";
     std::cout << "Explain:\n";
     std::cout << "  Scan S: est_rows=" << s_card << "\n";
     std::cout << "  Scan R: est_rows=" << r_card << "\n";
@@ -236,7 +238,7 @@ struct QBSetup {
 
   QBSetup(const std::string& data_dir, std::size_t buffer_pages, std::size_t s_tb,
           std::size_t r_tb, std::size_t b_tb, const std::string& join_order,
-          const std::string& method1, const std::string& method2, bool pushdown,
+          const std::string& method1, const std::string& method2, const std::string& pushdown,
           std::int32_t rmin, std::int32_t amax, std::int32_t color, std::int32_t d1,
           std::int32_t d2)
       : bp(&dm, buffer_pages, &stats),
@@ -255,9 +257,13 @@ struct QBSetup {
         b_index(&bp, &dm, b_idx_file),
         builder(&bp, &dm, buffer_pages, data_dir + "/tmp_qplan", &stats) {
 
-    if ((method1 == "inlj" || method2 == "inlj") && s_index.Empty()) {
-      s_heap.Scan([this](qe::Rid rid, const qe::Tuple& t) { s_index.Insert(t[0], rid); });
-      b_heap.Scan([this](qe::Rid rid, const qe::Tuple& t) { b_index.Insert(t[0], rid); });
+    if (method1 == "inlj" || method2 == "inlj") {
+      if (s_index.Empty()) {
+        s_heap.Scan([this](qe::Rid rid, const qe::Tuple& t) { s_index.Insert(t[0], rid); });
+      }
+      if (b_index.Empty()) {
+        b_heap.Scan([this](qe::Rid rid, const qe::Tuple& t) { b_index.Insert(t[0], rid); });
+      }
     }
     builder.BindTable("S", &s_heap, {"S.sid", "S.rating", "S.age"});
     builder.BindTable("R", &r_heap, {"R.sid", "R.bid", "R.day"});
@@ -271,7 +277,7 @@ struct QBSetup {
 
 struct QBArgs {
   std::string data_dir, join_order, method1, method2;
-  bool pushdown;
+  std::string pushdown;
   std::size_t buffer_pages, sailors_tuple_bytes, reserves_tuple_bytes, boats_tuple_bytes;
   std::int32_t rmin, amax, color, d1, d2;
 
@@ -281,7 +287,8 @@ struct QBArgs {
     a.join_order = Arg(argc, argv, "--join-order", "order1");
     a.method1 = Arg(argc, argv, "--method1", "bnlj");
     a.method2 = Arg(argc, argv, "--method2", "bnlj");
-    a.pushdown = Arg(argc, argv, "--pushdown", "on") == "on";
+    a.pushdown = Arg(argc, argv, "--pushdown", "both");
+    if (a.pushdown == "on") a.pushdown = "both";
     a.buffer_pages = std::stoul(Arg(argc, argv, "--buffer-pages", "10"));
     a.rmin = std::stoi(Arg(argc, argv, "--rmin", "5"));
     a.amax = std::stoi(Arg(argc, argv, "--amax", "60"));
@@ -345,10 +352,13 @@ QBEstimate EstimateQB(const QBArgs& a, const QBSetup& setup) {
                                               {"R.day", qe::CompareOp::kLe, a.d2}};
   std::vector<qe::NamedPredicate> b_preds = {{"B.color", qe::CompareOp::kEq, a.color}};
 
+  bool push_left = (a.pushdown == "left" || a.pushdown == "both");
+  bool push_right = (a.pushdown == "right" || a.pushdown == "both");
+
   QBEstimate e;
-  e.s_card = a.pushdown ? est.EstimateScanCardinality("S", s_preds) : est.TupleCount("S");
-  e.r_card = a.pushdown ? est.EstimateScanCardinality("R", r_preds) : est.TupleCount("R");
-  e.b_card = a.pushdown ? est.EstimateScanCardinality("B", b_preds) : est.TupleCount("B");
+  e.s_card = push_left ? est.EstimateScanCardinality("S", s_preds) : est.TupleCount("S");
+  e.r_card = push_right ? est.EstimateScanCardinality("R", r_preds) : est.TupleCount("R");
+  e.b_card = push_right ? est.EstimateScanCardinality("B", b_preds) : est.TupleCount("B");
 
   auto index_lookup_cost = [](double inner_tuple_count) {
     constexpr double kFanout = 300.0;
@@ -402,6 +412,10 @@ QBEstimate EstimateQB(const QBArgs& a, const QBSetup& setup) {
 }
 
 void PrintExplain(const QBArgs& a, const QBEstimate& e) {
+  std::cout << "SQL: SELECT S.sid, R.day, B.color FROM S JOIN R ON S.sid = R.sid "
+               "JOIN B ON R.bid = B.bid WHERE S.rating > " << a.rmin << " AND S.age < " << a.amax
+            << " AND B.color = " << a.color << " AND R.day BETWEEN " << a.d1 << " AND " << a.d2
+            << "\n";
   std::cout << "Explain:\n";
   std::cout << "  Scan S: est_rows=" << e.s_card << "\n";
   std::cout << "  Scan R: est_rows=" << e.r_card << "\n";
@@ -438,7 +452,7 @@ int RunQB(int argc, char** argv) {
   double time_ms = std::chrono::duration<double, std::milli>(end - start).count();
 
   std::string plan_desc = setup->plan_text +
-                           ", pushdown=" + std::string(a.pushdown ? "on" : "off") +
+                           ", pushdown=" + a.pushdown +
                            ", buffer_pages=" + std::to_string(a.buffer_pages);
   PrintResult(plan_desc, result, time_ms, setup->stats, before);
   if (explain) {
@@ -453,6 +467,17 @@ int RunQC(int argc, char** argv) {
   QBArgs a = QBArgs::Parse(argc, argv);
   std::int32_t h = std::stoi(Arg(argc, argv, "--h", "0"));
   auto setup = a.MakeSetup();
+
+  bool explain = Arg(argc, argv, "--explain", "off") == "on";
+  if (explain) {
+    std::cout << "SQL: SELECT S.rating, COUNT(*) FROM S JOIN R ON S.sid = R.sid "
+                 "JOIN B ON R.bid = B.bid WHERE S.rating > " << a.rmin << " AND S.age < "
+              << a.amax << " AND B.color = " << a.color << " AND R.day BETWEEN " << a.d1
+              << " AND " << a.d2 << " GROUP BY S.rating HAVING COUNT(*) > " << h << "\n";
+    std::cout << "Explain:\n  Join tree: " << setup->plan_text
+              << "\n  (per-node cardinality/I/O estimates for QB joins apply identically here;"
+                 " see `run_query --query qb --explain on` with the same join flags)\n";
+  }
 
   setup->bp.Reset();
   qe::IoStats before = setup->stats;
@@ -469,7 +494,7 @@ int RunQC(int argc, char** argv) {
 
   std::string plan_desc = "GroupBy(S.rating, COUNT(*)) HAVING > " + std::to_string(h) + " on " +
                            setup->plan_text +
-                           ", pushdown=" + std::string(a.pushdown ? "on" : "off") +
+                           ", pushdown=" + a.pushdown +
                            ", buffer_pages=" + std::to_string(a.buffer_pages);
   PrintResult(plan_desc, result, time_ms, setup->stats, before);
   return 0;
@@ -478,6 +503,17 @@ int RunQC(int argc, char** argv) {
 int RunQD(int argc, char** argv) {
   QBArgs a = QBArgs::Parse(argc, argv);
   auto setup = a.MakeSetup();
+
+  bool explain = Arg(argc, argv, "--explain", "off") == "on";
+  if (explain) {
+    std::cout << "SQL: SELECT S.sid, R.day, B.color FROM S JOIN R ON S.sid = R.sid "
+                 "JOIN B ON R.bid = B.bid WHERE S.rating > " << a.rmin << " AND S.age < "
+              << a.amax << " AND B.color = " << a.color << " AND R.day BETWEEN " << a.d1
+              << " AND " << a.d2 << " ORDER BY S.sid\n";
+    std::cout << "Explain:\n  Join tree: " << setup->plan_text
+              << "\n  (per-node cardinality/I/O estimates for QB joins apply identically here;"
+                 " see `run_query --query qb --explain on` with the same join flags)\n";
+  }
 
   setup->bp.Reset();
   qe::IoStats before = setup->stats;
@@ -525,7 +561,7 @@ int RunQD(int argc, char** argv) {
   double time_ms = std::chrono::duration<double, std::milli>(end - start).count();
 
   std::string plan_desc = "OrderBy(S.sid) [" + order_desc + "] on " + setup->plan_text +
-                           ", pushdown=" + std::string(a.pushdown ? "on" : "off") +
+                           ", pushdown=" + a.pushdown +
                            ", buffer_pages=" + std::to_string(a.buffer_pages);
   PrintResult(plan_desc, result, time_ms, setup->stats, before);
   std::cout << "OrderOk: " << (order_ok ? "true" : "false") << "\n";

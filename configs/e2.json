@@ -1,23 +1,323 @@
 {
   "experiment": "e2",
-  "description": "When does pushdown help most? (QB, vary S.rating selectivity x pushdown on/off)",
+  "description": "When does pushdown help most? (QB, two selectivity sweeps x pushdown off/left/right). join_order=order1, method1=method2=bnlj fixed for both sweeps so the comparison isolates pushdown mode.",
   "query": "qb",
-  "repeats": 5,
+  "repeats": 9,
   "x_field": "rmin",
-  "x_label": "rmin (S.rating > rmin selectivity)",
-  "dataset_defaults": {"seed": 7, "scale": 0.1, "key_dist": "uniform", "zipf_theta": 1.0, "corr": 0.0, "order": "random"},
-  "query_defaults": {"buffer_pages": 15, "join_order": "order1", "method1": "bnlj", "method2": "bnlj",
-                      "amax": 60, "color": 1, "d1": 1, "d2": 365},
+  "x_label": "selectivity (see panel)",
+  "dataset_defaults": {
+    "seed": 7,
+    "scale": 0.1,
+    "key_dist": "uniform",
+    "zipf_theta": 1.0,
+    "corr": 0.0,
+    "order": "random"
+  },
+  "query_defaults": {
+    "buffer_pages": 15,
+    "join_order": "order1",
+    "method1": "bnlj",
+    "method2": "bnlj",
+    "amax": 60,
+    "color": 3
+  },
   "points": [
-    {"rmin": 1, "pushdown": "on", "label": "pushdown_on"},
-    {"rmin": 3, "pushdown": "on", "label": "pushdown_on"},
-    {"rmin": 5, "pushdown": "on", "label": "pushdown_on"},
-    {"rmin": 7, "pushdown": "on", "label": "pushdown_on"},
-    {"rmin": 9, "pushdown": "on", "label": "pushdown_on"},
-    {"rmin": 1, "pushdown": "off", "label": "pushdown_off"},
-    {"rmin": 3, "pushdown": "off", "label": "pushdown_off"},
-    {"rmin": 5, "pushdown": "off", "label": "pushdown_off"},
-    {"rmin": 7, "pushdown": "off", "label": "pushdown_off"},
-    {"rmin": 9, "pushdown": "off", "label": "pushdown_off"}
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 1,
+      "rmin": 1,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 1,
+      "rmin": 1,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 1,
+      "rmin": 1,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 3,
+      "rmin": 3,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 3,
+      "rmin": 3,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 3,
+      "rmin": 3,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 5,
+      "rmin": 5,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 5,
+      "rmin": 5,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 5,
+      "rmin": 5,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 7,
+      "rmin": 7,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 7,
+      "rmin": 7,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 7,
+      "rmin": 7,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 9,
+      "rmin": 9,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 9,
+      "rmin": 9,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "rmin sweep (S.rating)",
+      "x_value": 9,
+      "rmin": 9,
+      "d1": 1,
+      "d2": 365,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 20,
+      "rmin": 4,
+      "d1": 170,
+      "d2": 190,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 20,
+      "rmin": 4,
+      "d1": 170,
+      "d2": 190,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 20,
+      "rmin": 4,
+      "d1": 170,
+      "d2": 190,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 50,
+      "rmin": 4,
+      "d1": 155,
+      "d2": 205,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 50,
+      "rmin": 4,
+      "d1": 155,
+      "d2": 205,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 50,
+      "rmin": 4,
+      "d1": 155,
+      "d2": 205,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 100,
+      "rmin": 4,
+      "d1": 130,
+      "d2": 230,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 100,
+      "rmin": 4,
+      "d1": 130,
+      "d2": 230,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 100,
+      "rmin": 4,
+      "d1": 130,
+      "d2": 230,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 180,
+      "rmin": 4,
+      "d1": 90,
+      "d2": 270,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 180,
+      "rmin": 4,
+      "d1": 90,
+      "d2": 270,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 180,
+      "rmin": 4,
+      "d1": 90,
+      "d2": 270,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 250,
+      "rmin": 4,
+      "d1": 55,
+      "d2": 305,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 250,
+      "rmin": 4,
+      "d1": 55,
+      "d2": 305,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 250,
+      "rmin": 4,
+      "d1": 55,
+      "d2": 305,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 364,
+      "rmin": 4,
+      "d1": 1,
+      "d2": 362,
+      "pushdown": "off",
+      "label": "pushdown_off"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 364,
+      "rmin": 4,
+      "d1": 1,
+      "d2": 362,
+      "pushdown": "left",
+      "label": "pushdown_left"
+    },
+    {
+      "panel": "day-window sweep (R.day/B.color)",
+      "x_value": 364,
+      "rmin": 4,
+      "d1": 1,
+      "d2": 362,
+      "pushdown": "right",
+      "label": "pushdown_right"
+    }
   ]
 }

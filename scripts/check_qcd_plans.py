@@ -10,7 +10,7 @@ import oracle_check as oc
 
 METHODS = ["bnlj", "smj", "ghj", "inlj"]
 ORDERS = ["order1", "order2"]
-PUSHDOWNS = ["on", "off"]
+PUSHDOWNS = ["off", "left", "right", "both"]
 
 def run_query(run_query_bin, query, data_dir, join_order, method1, method2, pushdown,
               buffer_pages, rmin, amax, color, d1, d2, extra=()):
@@ -46,7 +46,7 @@ def main():
     parser.add_argument("--buffer-pages", type=int, default=15)
     parser.add_argument("--rmin", type=int, default=4)
     parser.add_argument("--amax", type=int, default=60)
-    parser.add_argument("--color", type=int, default=1)
+    parser.add_argument("--color", type=int, default=3)
     parser.add_argument("--d1", type=int, default=50)
     parser.add_argument("--d2", type=int, default=300)
     parser.add_argument("--h", type=int, default=5)

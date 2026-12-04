@@ -195,6 +195,8 @@ void GHJ::RunFallbackJoin(const PartitionPair& p) {
 void GHJ::ProcessNextPending() {
   PartitionPair p = pending_.front();
   pending_.pop_front();
+  output_queue_.clear();
+  output_pos_ = 0;
 
   std::size_t left_pages = static_cast<std::size_t>(p.left_end - p.left_start);
   std::size_t right_pages = static_cast<std::size_t>(p.right_end - p.right_start);

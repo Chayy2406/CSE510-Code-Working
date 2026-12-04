@@ -1,0 +1,169 @@
+experiment,query,plan_id,plan_desc,dataset_id,seed,scale,key_dist,zipf_theta,corr,order,B,run,time_ms,time_min_ms,time_max_ms,page_reads,page_writes,reads_base,reads_index,reads_temp,writes_temp,buffer_hits,tuples_out,checksum,est_io,est_out_rows,ghj_overflow_partitions,oracle_ok,x_value,panel
+e1,QA,bnlj,bnlj,ds1,7,0.02,uniform,1.0,0.0,random,15,0,0.624375,0.609584,0.768417,60,0,60,0,0,0,0,869,0xeeb5d23ee11f3e5b,60.0,970.696,0,True,0.02,default
+e1,QA,smj,smj,ds1,7,0.02,uniform,1.0,0.0,random,15,0,1.19908,1.07758,1.26042,104,44,62,0,42,44,4721,869,0xeeb5d23ee11f3e5b,180.0,970.696,0,True,0.02,default
+e1,QA,ghj,ghj,ds1,7,0.02,uniform,1.0,0.0,random,15,0,4.20208,4.15254,4.52079,284,226,60,0,224,226,4541,869,0xeeb5d23ee11f3e5b,180.0,970.696,0,True,0.02,default
+e1,QA,inlj,inlj,ds1,7,0.02,uniform,1.0,0.0,random,15,0,1.10129,1.09571,1.16362,315,0,299,16,0,0,7763,869,0xeeb5d23ee11f3e5b,4418.13,970.696,0,True,0.02,default
+e1,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,1,1.25175,1.19429,2.00267,98,7,91,0,7,7,2693,425,0x2091dcbb10b2e2c3,98.0,1.47611,0,True,0.02,default
+e1,QB,smj+smj (order1),smj+smj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,1,1.63192,1.61475,1.66608,67,21,61,0,6,21,7864,425,0x2091dcbb10b2e2c3,204.0,1.47611,0,True,0.02,default
+e1,QB,ghj+ghj (order1),ghj+ghj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,1,6.94388,6.90517,7.12454,240,205,61,0,179,205,7691,425,0x2091dcbb10b2e2c3,204.0,1.47611,0,True,0.02,default
+e1,QB,inlj+inlj (order1),inlj+inlj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,1,1.94404,1.86712,1.97175,559,5,518,36,5,5,13996,425,0x2091dcbb10b2e2c3,8229.84,1.47611,0,True,0.02,default
+e1,QC,bnlj+bnlj (order1),bnlj+bnlj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,2,1.29046,1.27192,1.32217,98,7,91,0,7,7,2693,6,0x3161092e3dae03e2,,,0,True,0.02,default
+e1,QC,smj+smj (order1),smj+smj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,2,1.62754,1.61092,1.65187,67,21,61,0,6,21,7864,6,0x3161092e3dae03e2,,,0,True,0.02,default
+e1,QC,ghj+ghj (order1),ghj+ghj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,2,7.32546,7.10317,7.70463,240,205,61,0,179,205,7691,6,0x3161092e3dae03e2,,,0,True,0.02,default
+e1,QC,inlj+inlj (order1),inlj+inlj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,2,1.87725,1.87025,1.89675,559,5,518,36,5,5,13996,6,0x3161092e3dae03e2,,,0,True,0.02,default
+e1,QD,bnlj+bnlj (order1),bnlj+bnlj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,3,1.6735,1.56204,1.76108,98,19,91,0,7,19,3118,425,0x2091dcbb10b2e2c3,,,0,True,0.02,default
+e1,QD,smj+smj (order1),smj+smj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,3,2.11537,1.76883,2.25692,67,25,61,0,6,25,8289,425,0x2091dcbb10b2e2c3,,,0,True,0.02,default
+e1,QD,ghj+ghj (order1),ghj+ghj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,3,7.26962,7.16692,8.51454,240,209,61,0,179,209,8116,425,0x2091dcbb10b2e2c3,,,0,True,0.02,default
+e1,QD,inlj+inlj (order1),inlj+inlj (order1),ds1,7,0.02,uniform,1.0,0.0,random,15,3,2.12363,2.12192,2.21842,559,10,518,36,5,10,14421,425,0x2091dcbb10b2e2c3,,,0,True,0.02,default
+e1,QB,bnlj+bnlj (order2),bnlj+bnlj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,4,0.972958,0.966625,0.99225,66,5,63,0,3,5,2986,425,0x2091dcbb10b2e2c3,69.0,543.21,0,True,0.02,default
+e1,QB,smj+smj (order2),smj+smj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,4,1.67258,1.62967,1.85108,66,19,61,0,5,19,8153,425,0x2091dcbb10b2e2c3,198.0,543.21,0,True,0.02,default
+e1,QB,ghj+ghj (order2),ghj+ghj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,4,7.37125,6.62492,7.51321,126,75,61,0,65,75,8093,425,0x2091dcbb10b2e2c3,198.0,543.21,0,True,0.02,default
+e1,QB,inlj+inlj (order2),inlj+inlj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,4,1.52462,1.5215,1.59783,180,5,163,12,5,5,13848,425,0x2091dcbb10b2e2c3,7055.0,543.21,0,True,0.02,default
+e1,QC,bnlj+bnlj (order2),bnlj+bnlj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,5,1.06633,0.969958,1.10662,66,5,63,0,3,5,2986,6,0x3161092e3dae03e2,,,0,True,0.02,default
+e1,QC,smj+smj (order2),smj+smj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,5,1.64575,1.60404,1.99438,66,19,61,0,5,19,8153,6,0x3161092e3dae03e2,,,0,True,0.02,default
+e1,QC,ghj+ghj (order2),ghj+ghj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,5,7.6705,7.24154,8.32754,126,75,61,0,65,75,8093,6,0x3161092e3dae03e2,,,0,True,0.02,default
+e1,QC,inlj+inlj (order2),inlj+inlj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,5,1.57079,1.54267,1.64617,180,5,163,12,5,5,13848,6,0x3161092e3dae03e2,,,0,True,0.02,default
+e1,QD,bnlj+bnlj (order2),bnlj+bnlj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,6,1.20133,1.15604,1.23217,66,14,63,0,3,14,3411,425,0x2091dcbb10b2e2c3,,,0,True,0.02,default
+e1,QD,smj+smj (order2),smj+smj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,6,1.73533,1.66463,1.87458,66,19,61,0,5,19,8153,425,0x2091dcbb10b2e2c3,,,0,True,0.02,default
+e1,QD,ghj+ghj (order2),ghj+ghj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,6,7.54158,7.11225,7.57029,126,79,61,0,65,79,8518,425,0x2091dcbb10b2e2c3,,,0,True,0.02,default
+e1,QD,inlj+inlj (order2),inlj+inlj (order2),ds1,7,0.02,uniform,1.0,0.0,random,15,6,1.74683,1.69846,1.76575,180,9,163,12,5,9,14273,425,0x2091dcbb10b2e2c3,,,0,True,0.02,default
+e1,QA,bnlj,bnlj,ds2,7,0.05,uniform,1.0,0.0,random,15,7,3.48687,3.47871,3.55321,275,0,275,0,0,0,0,2196,0x3f2ad07b0697d11c,275.0,2426.74,0,True,0.05,default
+e1,QA,smj,smj,ds2,7,0.05,uniform,1.0,0.0,random,15,7,2.54608,2.46717,2.56,263,107,157,0,106,107,11718,2196,0x3f2ad07b0697d11c,450.0,2426.74,0,True,0.05,default
+e1,QA,ghj,ghj,ds2,7,0.05,uniform,1.0,0.0,random,15,7,6.65775,6.53587,7.19229,693,543,150,0,543,543,11288,2196,0x3f2ad07b0697d11c,450.0,2426.74,0,True,0.05,default
+e1,QA,inlj,inlj,ds2,7,0.05,uniform,1.0,0.0,random,15,7,4.60029,4.45375,4.72633,3967,0,2740,1227,0,0,15613,2196,0x3f2ad07b0697d11c,11045.3,2426.74,0,True,0.05,default
+e1,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,8,5.32729,5.30167,5.93521,413,37,376,0,37,37,7086,469,0x5597420b3d468b41,393.0,2.47363,0,True,0.05,default
+e1,QB,smj+smj (order1),smj+smj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,8,3.31083,3.23871,3.3885,193,47,151,0,42,47,20036,469,0x5597420b3d468b41,501.0,2.47363,0,True,0.05,default
+e1,QB,ghj+ghj (order1),ghj+ghj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,8,9.68971,9.17717,11.4487,585,453,151,0,434,453,19644,469,0x5597420b3d468b41,501.0,2.47363,0,True,0.05,default
+e1,QB,inlj+inlj (order1),inlj+inlj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,8,7.34054,7.30829,8.00904,5765,36,3848,1881,36,36,31244,469,0x5597420b3d468b41,20573.1,2.47363,0,True,0.05,default
+e1,QC,bnlj+bnlj (order1),bnlj+bnlj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,9,5.31717,5.28229,5.99621,413,37,376,0,37,37,7086,6,0x3161012e3dadf64a,,,0,True,0.05,default
+e1,QC,smj+smj (order1),smj+smj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,9,3.34888,3.31892,3.42842,193,47,151,0,42,47,20036,6,0x3161012e3dadf64a,,,0,True,0.05,default
+e1,QC,ghj+ghj (order1),ghj+ghj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,9,9.26358,9.23146,9.37267,585,453,151,0,434,453,19644,6,0x3161012e3dadf64a,,,0,True,0.05,default
+e1,QC,inlj+inlj (order1),inlj+inlj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,9,7.75533,7.62704,8.36988,5765,36,3848,1881,36,36,31244,6,0x3161012e3dadf64a,,,0,True,0.05,default
+e1,QD,bnlj+bnlj (order1),bnlj+bnlj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,10,6.67092,6.09854,7.11183,413,41,376,0,37,41,7555,469,0x5597420b3d468b41,,,0,True,0.05,default
+e1,QD,smj+smj (order1),smj+smj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,10,3.65808,3.43367,3.706,193,51,151,0,42,51,20505,469,0x5597420b3d468b41,,,0,True,0.05,default
+e1,QD,ghj+ghj (order1),ghj+ghj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,10,9.1175,8.94633,9.52675,585,457,151,0,434,457,20113,469,0x5597420b3d468b41,,,0,True,0.05,default
+e1,QD,inlj+inlj (order1),inlj+inlj (order1),ds2,7,0.05,uniform,1.0,0.0,random,15,10,7.47204,7.42288,7.61813,5765,40,3848,1881,36,40,31713,469,0x5597420b3d468b41,,,0,True,0.05,default
+e1,QB,bnlj+bnlj (order2),bnlj+bnlj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,11,1.64417,1.64246,1.64746,159,12,155,0,4,12,3091,469,0x5597420b3d468b41,169.0,905.35,0,True,0.05,default
+e1,QB,smj+smj (order2),smj+smj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,11,2.65013,2.61617,2.74804,172,31,151,0,21,31,16025,469,0x5597420b3d468b41,480.0,905.35,0,True,0.05,default
+e1,QB,ghj+ghj (order2),ghj+ghj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,11,7.90333,7.495,7.94896,258,115,151,0,107,115,15939,469,0x5597420b3d468b41,480.0,905.35,0,True,0.05,default
+e1,QB,inlj+inlj (order2),inlj+inlj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,11,3.19787,3.15762,3.30742,1230,6,863,361,6,6,25077,469,0x5597420b3d468b41,15134.0,905.35,0,True,0.05,default
+e1,QC,bnlj+bnlj (order2),bnlj+bnlj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,12,1.70029,1.68579,1.93533,159,12,155,0,4,12,3091,6,0x3161012e3dadf64a,,,0,True,0.05,default
+e1,QC,smj+smj (order2),smj+smj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,12,2.62871,2.62696,2.63858,172,31,151,0,21,31,16025,6,0x3161012e3dadf64a,,,0,True,0.05,default
+e1,QC,ghj+ghj (order2),ghj+ghj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,12,7.41258,7.35304,8.07013,258,115,151,0,107,115,15939,6,0x3161012e3dadf64a,,,0,True,0.05,default
+e1,QC,inlj+inlj (order2),inlj+inlj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,12,3.24967,3.23329,3.28542,1230,6,863,361,6,6,25077,6,0x3161012e3dadf64a,,,0,True,0.05,default
+e1,QD,bnlj+bnlj (order2),bnlj+bnlj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,13,1.93471,1.91221,2.03904,159,16,155,0,4,16,3560,469,0x5597420b3d468b41,,,0,True,0.05,default
+e1,QD,smj+smj (order2),smj+smj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,13,2.69767,2.62246,2.74692,172,31,151,0,21,31,16025,469,0x5597420b3d468b41,,,0,True,0.05,default
+e1,QD,ghj+ghj (order2),ghj+ghj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,13,8.02067,7.84971,8.14446,258,119,151,0,107,119,16408,469,0x5597420b3d468b41,,,0,True,0.05,default
+e1,QD,inlj+inlj (order2),inlj+inlj (order2),ds2,7,0.05,uniform,1.0,0.0,random,15,13,3.44858,3.39121,4.00825,1230,10,863,361,6,10,25546,469,0x5597420b3d468b41,,,0,True,0.05,default
+e1,QA,bnlj,bnlj,ds3,7,0.1,uniform,1.0,0.0,random,15,14,13.1965,13.1647,13.3133,1050,0,1050,0,0,0,0,4399,0xea84ff03b441d147,1050.0,4853.48,0,True,0.1,default
+e1,QA,smj,smj,ds3,7,0.1,uniform,1.0,0.0,random,15,14,4.92587,4.86542,5.24962,525,212,313,0,212,212,23447,4399,0xea84ff03b441d147,1400.0,4853.48,0,True,0.1,default
+e1,QA,ghj,ghj,ds3,7,0.1,uniform,1.0,0.0,random,15,14,9.35229,9.34675,9.63796,1410,1110,300,0,1110,1110,22562,4399,0xea84ff03b441d147,900.0,4853.48,0,True,0.1,default
+e1,QA,inlj,inlj,ds3,7,0.1,uniform,1.0,0.0,random,15,14,10.9065,10.6982,11.0127,11201,0,6560,4641,0,0,28143,4399,0xea84ff03b441d147,22090.7,4853.48,0,True,0.1,default
+e1,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,15,19.599,19.5263,20.0349,1328,77,1251,0,77,77,14217,452,0x8ab1c97ba75de4c3,1285.0,4.92707,0,True,0.1,default
+e1,QB,smj+smj (order1),smj+smj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,15,6.67421,6.04704,6.94333,371,95,302,0,69,95,40120,452,0x8ab1c97ba75de4c3,1499.0,4.92707,0,True,0.1,default
+e1,QB,ghj+ghj (order1),ghj+ghj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,15,13.0204,12.9202,14.9764,1224,940,301,0,923,940,39292,452,0x8ab1c97ba75de4c3,999.0,4.92707,0,True,0.1,default
+e1,QB,inlj+inlj (order1),inlj+inlj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,15,17.5022,16.8734,19.0407,15770,106,9040,6624,106,106,58342,452,0x8ab1c97ba75de4c3,41146.2,4.92707,0,True,0.1,default
+e1,QC,bnlj+bnlj (order1),bnlj+bnlj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,16,18.4847,18.3867,19.4543,1328,77,1251,0,77,77,14217,6,0x3160c42e3dad8ea3,,,0,True,0.1,default
+e1,QC,smj+smj (order1),smj+smj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,16,6.00121,5.98079,6.04408,371,95,302,0,69,95,40120,6,0x3160c42e3dad8ea3,,,0,True,0.1,default
+e1,QC,ghj+ghj (order1),ghj+ghj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,16,11.8943,11.8549,12.5135,1224,940,301,0,923,940,39292,6,0x3160c42e3dad8ea3,,,0,True,0.1,default
+e1,QC,inlj+inlj (order1),inlj+inlj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,16,17.1913,16.9116,17.4387,15770,106,9040,6624,106,106,58342,6,0x3160c42e3dad8ea3,,,0,True,0.1,default
+e1,QD,bnlj+bnlj (order1),bnlj+bnlj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,17,19.523,18.7309,19.7428,1328,81,1251,0,77,81,14669,452,0x8ab1c97ba75de4c3,,,0,True,0.1,default
+e1,QD,smj+smj (order1),smj+smj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,17,6.25221,6.21546,7.66425,371,99,302,0,69,99,40572,452,0x8ab1c97ba75de4c3,,,0,True,0.1,default
+e1,QD,ghj+ghj (order1),ghj+ghj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,17,12.7728,12.497,12.9422,1224,944,301,0,923,944,39744,452,0x8ab1c97ba75de4c3,,,0,True,0.1,default
+e1,QD,inlj+inlj (order1),inlj+inlj (order1),ds3,7,0.1,uniform,1.0,0.0,random,15,17,18.0022,17.9084,21.1335,15770,110,9040,6624,106,110,58794,452,0x8ab1c97ba75de4c3,,,0,True,0.1,default
+e1,QB,bnlj+bnlj (order2),bnlj+bnlj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,18,2.68229,2.65788,2.86563,309,10,305,0,4,10,3008,452,0x8ab1c97ba75de4c3,387.0,1810.7,0,True,0.1,default
+e1,QB,smj+smj (order2),smj+smj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,18,3.80233,3.76658,4.20071,311,47,302,0,9,47,28884,452,0x8ab1c97ba75de4c3,1454.0,1810.7,0,True,0.1,default
+e1,QB,ghj+ghj (order2),ghj+ghj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,18,8.72146,8.45954,8.88492,482,189,301,0,181,189,28739,452,0x8ab1c97ba75de4c3,954.0,1810.7,0,True,0.1,default
+e1,QB,inlj+inlj (order2),inlj+inlj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,18,5.27654,5.08892,5.54254,1744,5,1119,620,5,5,44506,452,0x8ab1c97ba75de4c3,30267.0,1810.7,0,True,0.1,default
+e1,QC,bnlj+bnlj (order2),bnlj+bnlj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,19,2.86383,2.68321,2.99892,309,10,305,0,4,10,3008,6,0x3160c42e3dad8ea3,,,0,True,0.1,default
+e1,QC,smj+smj (order2),smj+smj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,19,3.87621,3.853,4.05779,311,47,302,0,9,47,28884,6,0x3160c42e3dad8ea3,,,0,True,0.1,default
+e1,QC,ghj+ghj (order2),ghj+ghj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,19,9.04504,8.63987,9.10058,482,189,301,0,181,189,28739,6,0x3160c42e3dad8ea3,,,0,True,0.1,default
+e1,QC,inlj+inlj (order2),inlj+inlj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,19,5.23783,5.21554,5.28479,1744,5,1119,620,5,5,44506,6,0x3160c42e3dad8ea3,,,0,True,0.1,default
+e1,QD,bnlj+bnlj (order2),bnlj+bnlj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,20,2.90604,2.80446,3.04283,309,14,305,0,4,14,3460,452,0x8ab1c97ba75de4c3,,,0,True,0.1,default
+e1,QD,smj+smj (order2),smj+smj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,20,3.84658,3.84104,3.90146,311,47,302,0,9,47,28884,452,0x8ab1c97ba75de4c3,,,0,True,0.1,default
+e1,QD,ghj+ghj (order2),ghj+ghj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,20,9.27217,9.04633,9.76175,482,193,301,0,181,193,29191,452,0x8ab1c97ba75de4c3,,,0,True,0.1,default
+e1,QD,inlj+inlj (order2),inlj+inlj (order2),ds3,7,0.1,uniform,1.0,0.0,random,15,20,5.92425,5.66958,6.03913,1744,9,1119,620,5,9,44958,452,0x8ab1c97ba75de4c3,,,0,True,0.1,default
+e1,QA,bnlj,bnlj,ds4,7,0.2,uniform,1.0,0.0,random,15,21,53.0572,52.3496,54.9462,4099,0,4099,0,0,0,0,8795,0x92d442896d9d0667,4099.0,9706.96,0,True,0.2,default
+e1,QA,smj,smj,ds4,7,0.2,uniform,1.0,0.0,random,15,21,13.7538,13.7078,14.2918,1412,786,626,0,786,786,61042,8795,0x92d442896d9d0667,2797.0,9706.96,0,True,0.2,default
+e1,QA,ghj,ghj,ds4,7,0.2,uniform,1.0,0.0,random,15,21,15.2144,15.066,17.3167,2788,2189,599,0,2189,2189,45163,8795,0x92d442896d9d0667,1797.0,9706.96,0,True,0.2,default
+e1,QA,inlj,inlj,ds4,7,0.2,uniform,1.0,0.0,random,15,21,23.113,22.8381,23.3251,25928,0,14084,11844,0,0,52648,8795,0x92d442896d9d0667,44181.3,9706.96,0,True,0.2,default
+e1,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,22,69.9326,69.7494,78.2174,4516,154,4362,0,154,154,29172,2947,0x293da9f0bafdcf33,4430.0,5.90285,0,True,0.2,default
+e1,QB,smj+smj (order1),smj+smj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,22,12.3657,12.348,12.5778,785,188,603,0,182,188,81012,2947,0x293da9f0bafdcf33,2992.0,5.90285,0,True,0.2,default
+e1,QB,ghj+ghj (order1),ghj+ghj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,22,19.4163,18.6914,22.9041,2484,1899,600,0,1884,1899,79321,2947,0x293da9f0bafdcf33,1992.0,5.90285,0,True,0.2,default
+e1,QB,inlj+inlj (order1),inlj+inlj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,22,42.9676,41.2102,50.1388,36173,231,19370,16572,231,231,113284,2947,0x293da9f0bafdcf33,82292.4,5.90285,0,True,0.2,default
+e1,QC,bnlj+bnlj (order1),bnlj+bnlj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,23,71.8581,68.1873,76.8984,4516,154,4362,0,154,154,29172,6,0x3163df2e3db2d584,,,0,True,0.2,default
+e1,QC,smj+smj (order1),smj+smj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,23,12.4335,12.2087,12.9571,785,188,603,0,182,188,81012,6,0x3163df2e3db2d584,,,0,True,0.2,default
+e1,QC,ghj+ghj (order1),ghj+ghj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,23,25.6387,25.5072,27.2223,2484,1899,600,0,1884,1899,79321,6,0x3163df2e3db2d584,,,0,True,0.2,default
+e1,QC,inlj+inlj (order1),inlj+inlj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,23,49.7088,43.4836,58.2448,36173,231,19370,16572,231,231,113284,6,0x3163df2e3db2d584,,,0,True,0.2,default
+e1,QD,bnlj+bnlj (order1),bnlj+bnlj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,24,79.7643,73.4968,81.1813,4563,202,4363,0,200,202,35019,2947,0x293da9f0bafdcf33,,,0,True,0.2,default
+e1,QD,smj+smj (order1),smj+smj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,24,15.4088,15.2606,16.9135,831,236,603,0,228,236,86860,2947,0x293da9f0bafdcf33,,,0,True,0.2,default
+e1,QD,ghj+ghj (order1),ghj+ghj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,24,21.7042,20.5433,23.3615,2530,1947,600,0,1930,1947,85169,2947,0x293da9f0bafdcf33,,,0,True,0.2,default
+e1,QD,inlj+inlj (order1),inlj+inlj (order1),ds4,7,0.2,uniform,1.0,0.0,random,15,24,41.3238,39.5086,42.9288,36222,279,19371,16573,278,279,119129,2947,0x293da9f0bafdcf33,,,0,True,0.2,default
+e1,QB,bnlj+bnlj (order2),bnlj+bnlj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,25,26.1395,25.5172,26.4925,886,60,826,0,60,60,18226,2947,0x293da9f0bafdcf33,757.0,2172.84,0,True,0.2,default
+e1,QB,smj+smj (order2),smj+smj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,25,10.2621,10.2196,11.0361,727,133,603,0,124,133,70024,2947,0x293da9f0bafdcf33,2860.0,2172.84,0,True,0.2,default
+e1,QB,ghj+ghj (order2),ghj+ghj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,25,14.99,14.8669,15.2744,1190,597,600,0,590,597,69569,2947,0x293da9f0bafdcf33,1860.0,2172.84,0,True,0.2,default
+e1,QB,inlj+inlj (order2),inlj+inlj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,25,18.0597,17.6601,18.1094,11180,30,6205,4945,30,30,105893,2947,0x293da9f0bafdcf33,52520.0,2172.84,0,True,0.2,default
+e1,QC,bnlj+bnlj (order2),bnlj+bnlj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,26,27.9855,27.894,28.1548,886,60,826,0,60,60,18226,6,0x3163df2e3db2d584,,,0,True,0.2,default
+e1,QC,smj+smj (order2),smj+smj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,26,10.186,10.1824,10.6055,727,133,603,0,124,133,70024,6,0x3163df2e3db2d584,,,0,True,0.2,default
+e1,QC,ghj+ghj (order2),ghj+ghj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,26,15.749,15.1903,36.6241,1190,597,600,0,590,597,69569,6,0x3163df2e3db2d584,,,0,True,0.2,default
+e1,QC,inlj+inlj (order2),inlj+inlj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,26,17.7508,17.6203,19.1529,11180,30,6205,4945,30,30,105893,6,0x3163df2e3db2d584,,,0,True,0.2,default
+e1,QD,bnlj+bnlj (order2),bnlj+bnlj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,27,27.8722,27.5448,27.9059,932,108,826,0,106,108,24074,2947,0x293da9f0bafdcf33,,,0,True,0.2,default
+e1,QD,smj+smj (order2),smj+smj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,27,10.4657,10.3383,10.5717,727,133,603,0,124,133,70024,2947,0x293da9f0bafdcf33,,,0,True,0.2,default
+e1,QD,ghj+ghj (order2),ghj+ghj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,27,16.9207,16.6467,17.3174,1236,645,600,0,636,645,75417,2947,0x293da9f0bafdcf33,,,0,True,0.2,default
+e1,QD,inlj+inlj (order2),inlj+inlj (order2),ds4,7,0.2,uniform,1.0,0.0,random,15,27,19.7569,19.3531,23.75,11229,78,6205,4947,77,78,111738,2947,0x293da9f0bafdcf33,,,0,True,0.2,default
+e1,QA,bnlj,bnlj,ds5,7,0.3,uniform,1.0,0.0,random,15,28,120.648,120.563,121.462,9149,0,9149,0,0,0,0,13471,0xf3a95fb94465feb9,9149.0,14560.4,0,True,0.3,default
+e1,QA,smj,smj,ds5,7,0.3,uniform,1.0,0.0,random,15,28,22.0497,20.2046,22.5673,2136,1195,941,0,1195,1195,92201,13471,0xf3a95fb94465feb9,4197.0,14560.4,0,True,0.3,default
+e1,QA,ghj,ghj,ds5,7,0.3,uniform,1.0,0.0,random,15,28,23.3083,19.8995,23.8143,4308,3409,899,0,3409,3409,67982,13471,0xf3a95fb94465feb9,2697.0,14560.4,0,True,0.3,default
+e1,QA,inlj,inlj,ds5,7,0.3,uniform,1.0,0.0,random,15,28,40.0967,37.4252,42.1818,41436,0,21898,19538,0,0,77607,13471,0xf3a95fb94465feb9,66272.0,14560.4,0,True,0.3,default
+e1,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,29,159.471,158.955,162.441,9624,231,9393,0,231,231,43998,4410,0xf0b056f2457ee40c,9496.0,8.89941,0,True,0.3,default
+e1,QB,smj+smj (order1),smj+smj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,29,18.8671,18.1469,19.2186,1190,281,906,0,284,281,121832,4410,0xf0b056f2457ee40c,4488.0,8.89941,0,True,0.3,default
+e1,QB,ghj+ghj (order1),ghj+ghj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,29,26.1849,25.5774,28.2616,3760,2876,900,0,2860,2876,119262,4410,0xf0b056f2457ee40c,2988.0,8.89941,0,True,0.3,default
+e1,QB,inlj+inlj (order1),inlj+inlj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,29,58.348,56.036,58.4855,56762,388,29556,26818,388,388,167829,4410,0xf0b056f2457ee40c,123439.0,8.89941,0,True,0.3,default
+e1,QC,bnlj+bnlj (order1),bnlj+bnlj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,30,148.808,146.004,149.892,9624,231,9393,0,231,231,43998,6,0x315f4c2e3dab0fbb,,,0,True,0.3,default
+e1,QC,smj+smj (order1),smj+smj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,30,19.487,18.2422,20.4608,1190,281,906,0,284,281,121832,6,0x315f4c2e3dab0fbb,,,0,True,0.3,default
+e1,QC,ghj+ghj (order1),ghj+ghj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,30,25.8983,25.6812,26.836,3760,2876,900,0,2860,2876,119262,6,0x315f4c2e3dab0fbb,,,0,True,0.3,default
+e1,QC,inlj+inlj (order1),inlj+inlj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,30,60.6785,57.7105,61.9101,56762,388,29556,26818,388,388,167829,6,0x315f4c2e3dab0fbb,,,0,True,0.3,default
+e1,QD,bnlj+bnlj (order1),bnlj+bnlj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,31,165.391,155.792,165.765,9695,301,9395,0,300,301,52747,4410,0xf0b056f2457ee40c,,,0,True,0.3,default
+e1,QD,smj+smj (order1),smj+smj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,31,22.3313,21.945,28.4188,1259,351,906,0,353,351,130583,4410,0xf0b056f2457ee40c,,,0,True,0.3,default
+e1,QD,ghj+ghj (order1),ghj+ghj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,31,29.3236,28.9868,30.3189,3829,2946,900,0,2929,2946,128013,4410,0xf0b056f2457ee40c,,,0,True,0.3,default
+e1,QD,inlj+inlj (order1),inlj+inlj (order1),ds5,7,0.3,uniform,1.0,0.0,random,15,31,60.9931,59.5937,65.8989,56837,458,29558,26820,459,458,176574,4410,0xf0b056f2457ee40c,,,0,True,0.3,default
+e1,QB,bnlj+bnlj (order2),bnlj+bnlj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,32,56.6935,54.8542,57.0185,1477,88,1389,0,88,88,26630,4410,0xf0b056f2457ee40c,1285.0,3259.26,0,True,0.3,default
+e1,QB,smj+smj (order2),smj+smj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,32,15.8913,15.3115,16.4003,1104,198,906,0,198,198,104398,4410,0xf0b056f2457ee40c,4290.0,3259.26,0,True,0.3,default
+e1,QB,ghj+ghj (order2),ghj+ghj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,32,20.0457,19.967,20.8353,1882,986,900,0,982,986,103620,4410,0xf0b056f2457ee40c,2790.0,3259.26,0,True,0.3,default
+e1,QB,inlj+inlj (order2),inlj+inlj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,32,26.2312,25.8918,26.2374,17179,44,9275,7860,44,44,157027,4410,0xf0b056f2457ee40c,78780.0,3259.26,0,True,0.3,default
+e1,QC,bnlj+bnlj (order2),bnlj+bnlj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,33,62.1798,61.7512,70.8683,1477,88,1389,0,88,88,26630,6,0x315f4c2e3dab0fbb,,,0,True,0.3,default
+e1,QC,smj+smj (order2),smj+smj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,33,15.3496,15.3054,15.4688,1104,198,906,0,198,198,104398,6,0x315f4c2e3dab0fbb,,,0,True,0.3,default
+e1,QC,ghj+ghj (order2),ghj+ghj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,33,21.0247,20.871,23.0993,1882,986,900,0,982,986,103620,6,0x315f4c2e3dab0fbb,,,0,True,0.3,default
+e1,QC,inlj+inlj (order2),inlj+inlj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,33,26.3912,26.2944,27.8364,17179,44,9275,7860,44,44,157027,6,0x315f4c2e3dab0fbb,,,0,True,0.3,default
+e1,QD,bnlj+bnlj (order2),bnlj+bnlj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,34,56.9738,56.2617,58.6711,1546,158,1389,0,157,158,35381,4410,0xf0b056f2457ee40c,,,0,True,0.3,default
+e1,QD,smj+smj (order2),smj+smj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,34,16.1115,15.3885,16.2465,1104,198,906,0,198,198,104398,4410,0xf0b056f2457ee40c,,,0,True,0.3,default
+e1,QD,ghj+ghj (order2),ghj+ghj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,34,22.0005,21.6357,22.06,1951,1056,900,0,1051,1056,112371,4410,0xf0b056f2457ee40c,,,0,True,0.3,default
+e1,QD,inlj+inlj (order2),inlj+inlj (order2),ds5,7,0.3,uniform,1.0,0.0,random,15,34,28.8632,28.8528,30.8473,17252,114,9275,7862,115,114,165774,4410,0xf0b056f2457ee40c,,,0,True,0.3,default
+e1,QA,bnlj,bnlj,ds6,7,0.4,uniform,1.0,0.0,random,15,35,214.526,213.119,225.68,16198,0,16198,0,0,0,0,18030,0xfe8551d98ad76303,16198.0,19413.9,0,True,0.4,default
+e1,QA,smj,smj,ds6,7,0.4,uniform,1.0,0.0,random,15,35,27.6202,27.1743,33.916,2844,1590,1254,0,1590,1590,122846,18030,0xfe8551d98ad76303,5990.0,19413.9,0,True,0.4,default
+e1,QA,ghj,ghj,ds6,7,0.4,uniform,1.0,0.0,random,15,35,34.488,30.5024,44.848,5751,4553,1198,0,4553,4553,90597,18030,0xfe8551d98ad76303,5990.0,19413.9,0,True,0.4,default
+e1,QA,inlj,inlj,ds6,7,0.4,uniform,1.0,0.0,random,15,35,48.6818,48.6781,51.082,56107,0,29437,26670,0,0,102366,18030,0xfe8551d98ad76303,88362.6,19413.9,0,True,0.4,default
+e1,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,36,276.763,256.894,282.568,16555,308,16247,0,308,308,58584,4372,0xd254d54f433490c9,16384.0,11.825,0,True,0.4,default
+e1,QB,smj+smj (order1),smj+smj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,36,23.9854,23.829,25.786,1564,374,1207,0,357,374,162377,4372,0xd254d54f433490c9,6377.0,11.825,0,True,0.4,default
+e1,QB,ghj+ghj (order1),ghj+ghj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,36,30.4249,30.1345,30.7886,5105,3921,1199,0,3906,3921,158859,4372,0xd254d54f433490c9,6377.0,11.825,0,True,0.4,default
+e1,QB,inlj+inlj (order1),inlj+inlj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,36,77.2953,75.0501,79.6924,76748,481,39845,36422,481,481,222532,4372,0xd254d54f433490c9,164585.0,11.825,0,True,0.4,default
+e1,QC,bnlj+bnlj (order1),bnlj+bnlj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,37,262.684,261.479,279.574,16555,308,16247,0,308,308,58584,6,0x315f0c2e3daaa2fb,,,0,True,0.4,default
+e1,QC,smj+smj (order1),smj+smj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,37,25.1781,24.6882,25.9025,1564,374,1207,0,357,374,162377,6,0x315f0c2e3daaa2fb,,,0,True,0.4,default
+e1,QC,ghj+ghj (order1),ghj+ghj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,37,38.7965,32.6879,41.382,5105,3921,1199,0,3906,3921,158859,6,0x315f0c2e3daaa2fb,,,0,True,0.4,default
+e1,QC,inlj+inlj (order1),inlj+inlj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,37,77.5088,77.0812,83.3675,76748,481,39845,36422,481,481,222532,6,0x315f0c2e3daaa2fb,,,0,True,0.4,default
+e1,QD,bnlj+bnlj (order1),bnlj+bnlj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,38,297.548,270.946,313.481,16626,378,16249,0,377,378,67257,4372,0xd254d54f433490c9,,,0,True,0.4,default
+e1,QD,smj+smj (order1),smj+smj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,38,26.0527,25.909,26.9615,1633,444,1207,0,426,444,171052,4372,0xd254d54f433490c9,,,0,True,0.4,default
+e1,QD,ghj+ghj (order1),ghj+ghj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,38,33.7797,33.6504,34.9999,5174,3991,1199,0,3975,3991,167534,4372,0xd254d54f433490c9,,,0,True,0.4,default
+e1,QD,inlj+inlj (order1),inlj+inlj (order1),ds6,7,0.4,uniform,1.0,0.0,random,15,38,81.0934,77.8722,94.3897,76823,551,39847,36424,552,551,231201,4372,0xd254d54f433490c9,,,0,True,0.4,default
+e1,QB,bnlj+bnlj (order2),bnlj+bnlj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,39,70.291,69.8218,71.2006,1923,88,1835,0,88,88,26646,4372,0xd254d54f433490c9,1909.0,4345.68,0,True,0.4,default
+e1,QB,smj+smj (order2),smj+smj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,39,18.98,18.2911,19.3701,1414,231,1207,0,207,231,130342,4372,0xd254d54f433490c9,6113.0,4345.68,0,True,0.4,default
+e1,QB,ghj+ghj (order2),ghj+ghj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,39,24.7632,24.299,25.6974,3018,1826,1199,0,1819,1826,128762,4372,0xd254d54f433490c9,3717.0,4345.68,0,True,0.4,default
+e1,QB,inlj+inlj (order2),inlj+inlj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,39,30.3213,30.2111,30.8593,17767,44,9610,8113,44,44,196666,4372,0xd254d54f433490c9,105040.0,4345.68,0,True,0.4,default
+e1,QC,bnlj+bnlj (order2),bnlj+bnlj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,40,78.8204,78.789,93.8335,1923,88,1835,0,88,88,26646,6,0x315f0c2e3daaa2fb,,,0,True,0.4,default
+e1,QC,smj+smj (order2),smj+smj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,40,18.3709,18.33,18.4071,1414,231,1207,0,207,231,130342,6,0x315f0c2e3daaa2fb,,,0,True,0.4,default
+e1,QC,ghj+ghj (order2),ghj+ghj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,40,25.5913,24.327,26.4476,3018,1826,1199,0,1819,1826,128762,6,0x315f0c2e3daaa2fb,,,0,True,0.4,default
+e1,QC,inlj+inlj (order2),inlj+inlj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,40,30.7999,30.0599,32.4529,17767,44,9610,8113,44,44,196666,6,0x315f0c2e3daaa2fb,,,0,True,0.4,default
+e1,QD,bnlj+bnlj (order2),bnlj+bnlj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,41,74.8518,74.2419,76.6486,1992,158,1835,0,157,158,35321,4372,0xd254d54f433490c9,,,0,True,0.4,default
+e1,QD,smj+smj (order2),smj+smj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,41,18.6924,18.2755,19.3933,1414,231,1207,0,207,231,130342,4372,0xd254d54f433490c9,,,0,True,0.4,default
+e1,QD,ghj+ghj (order2),ghj+ghj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,41,26.6932,26.0867,26.8717,3087,1896,1199,0,1888,1896,137437,4372,0xd254d54f433490c9,,,0,True,0.4,default
+e1,QD,inlj+inlj (order2),inlj+inlj (order2),ds6,7,0.4,uniform,1.0,0.0,random,15,41,32.7874,32.2806,32.865,17841,114,9610,8116,115,114,205336,4372,0xd254d54f433490c9,,,0,True,0.4,default

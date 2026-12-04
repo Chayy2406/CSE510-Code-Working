@@ -1,0 +1,82 @@
+=== QA (smj) ===
+SQL: SELECT S.sid, S.rating, R.bid, R.day FROM S JOIN R ON S.sid = R.sid WHERE S.rating > 4 AND R.day >= 100
+Explain:
+  Scan S: est_rows=2666.67
+  Scan R: est_rows=7280.22
+  Join smj: est_rows=4853.48 est_io=1400 rank=3 of 4
+  Total estimated I/O: 1400
+  Est rows out: 4853.48
+Plan: SMJ(S outer, R inner) on sid, S.rating > 4 AND R.day >= 100, buffer_pages=15
+Rows: 4399
+Time: 5.45342 ms
+Reads: 525
+Writes: 212
+ReadsBase: 313
+ReadsIndex: 0
+ReadsTemp: 212
+WritesTemp: 212
+BufferHits: 23447
+GhjOverflowPartitions: 0
+Checksum: 0xea84ff03b441d147
+Measured/Estimated I/O ratio: 0.526429
+
+=== QB (order1, bnlj+bnlj, pushdown=both) ===
+SQL: SELECT S.sid, R.day, B.color FROM S JOIN R ON S.sid = R.sid JOIN B ON R.bid = B.bid WHERE S.rating > 4 AND S.age < 60 AND B.color = 3 AND R.day BETWEEN 50 AND 300
+Explain:
+  Scan S: est_rows=2172.84
+  Scan R: est_rows=7108.52
+  Scan B: est_rows=3.33333
+  Join1 bnlj: est_rows=3861.42 est_io=1250 rank=2 of 4
+  Join2 bnlj: est_rows=3.50242 est_io=25 rank=1 of 4
+  Total estimated I/O: 1275
+  Est rows out: 3.50242
+Plan: bnlj(bnlj(Select(Scan(R)), Select(Scan(S))), Select(Scan(B))), pushdown=both, buffer_pages=15
+Rows: 2270
+Time: 15.3154 ms
+Reads: 1308
+Writes: 57
+ReadsBase: 1251
+ReadsIndex: 0
+ReadsTemp: 57
+WritesTemp: 57
+BufferHits: 9721
+GhjOverflowPartitions: 0
+Checksum: 0x43711e3231a8d203
+Measured/Estimated I/O ratio: 1.07059
+
+=== QC (order1, bnlj+bnlj, pushdown=both, h=5) ===
+SQL: SELECT S.rating, COUNT(*) FROM S JOIN R ON S.sid = R.sid JOIN B ON R.bid = B.bid WHERE S.rating > 4 AND S.age < 60 AND B.color = 3 AND R.day BETWEEN 50 AND 300 GROUP BY S.rating HAVING COUNT(*) > 5
+Explain:
+  Join tree: bnlj(bnlj(Select(Scan(R)), Select(Scan(S))), Select(Scan(B)))
+  (per-node cardinality/I/O estimates for QB joins apply identically here; see `run_query --query qb --explain on` with the same join flags)
+Plan: GroupBy(S.rating, COUNT(*)) HAVING > 5 on bnlj(bnlj(Select(Scan(R)), Select(Scan(S))), Select(Scan(B))), pushdown=both, buffer_pages=15
+Rows: 6
+Time: 14.2315 ms
+Reads: 1308
+Writes: 57
+ReadsBase: 1251
+ReadsIndex: 0
+ReadsTemp: 57
+WritesTemp: 57
+BufferHits: 9721
+GhjOverflowPartitions: 0
+Checksum: 0x3160bc2e3dad810b
+
+=== QD (order1, bnlj+bnlj, pushdown=both) ===
+SQL: SELECT S.sid, R.day, B.color FROM S JOIN R ON S.sid = R.sid JOIN B ON R.bid = B.bid WHERE S.rating > 4 AND S.age < 60 AND B.color = 3 AND R.day BETWEEN 50 AND 300 ORDER BY S.sid
+Explain:
+  Join tree: bnlj(bnlj(Select(Scan(R)), Select(Scan(S))), Select(Scan(B)))
+  (per-node cardinality/I/O estimates for QB joins apply identically here; see `run_query --query qb --explain on` with the same join flags)
+Plan: OrderBy(S.sid) [explicit final sort by S.sid] on bnlj(bnlj(Select(Scan(R)), Select(Scan(S))), Select(Scan(B))), pushdown=both, buffer_pages=15
+Rows: 2270
+Time: 16.5072 ms
+Reads: 1343
+Writes: 93
+ReadsBase: 1251
+ReadsIndex: 0
+ReadsTemp: 92
+WritesTemp: 93
+BufferHits: 14226
+GhjOverflowPartitions: 0
+Checksum: 0x43711e3231a8d203
+OrderOk: true

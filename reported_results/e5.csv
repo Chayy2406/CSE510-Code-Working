@@ -1,0 +1,21 @@
+experiment,query,plan_id,plan_desc,dataset_id,seed,scale,key_dist,zipf_theta,corr,order,B,run,time_ms,time_min_ms,time_max_ms,page_reads,page_writes,reads_base,reads_index,reads_temp,writes_temp,buffer_hits,tuples_out,checksum,est_io,est_out_rows,ghj_overflow_partitions,oracle_ok,x_value,panel
+e5,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds1,7,0.1,uniform,1.0,0.0,random,15,0,19.7125,19.4801,25.6934,1328,77,1251,0,77,77,14217,3362,0x502d574d9eefd8d8,1285.0,4.92707,0,True,0.0,default
+e5,QB,smj+smj (order1),smj+smj (order1),ds1,7,0.1,uniform,1.0,0.0,random,15,0,6.73075,6.51262,6.884,396,95,302,0,94,95,40126,3362,0x502d574d9eefd8d8,1499.0,4.92707,0,True,0.0,default
+e5,QB,ghj+ghj (order1),ghj+ghj (order1),ds1,7,0.1,uniform,1.0,0.0,random,15,0,12.428,12.2743,13.1351,1227,944,301,0,926,944,39295,3362,0x502d574d9eefd8d8,999.0,4.92707,0,True,0.0,default
+e5,QB,inlj+inlj (order1),inlj+inlj (order1),ds1,7,0.1,uniform,1.0,0.0,random,15,0,16.9797,16.7925,27.3988,15770,106,9040,6624,106,106,58342,3362,0x502d574d9eefd8d8,41146.2,4.92707,0,True,0.0,default
+e5,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds2,7,0.1,uniform,1.0,0.25,random,15,1,19.4556,19.3753,19.7291,1328,77,1251,0,77,77,14448,3394,0x10395499f6edf232,1285.0,3.69531,0,True,0.25,default
+e5,QB,smj+smj (order1),smj+smj (order1),ds2,7,0.1,uniform,1.0,0.25,random,15,1,6.47071,6.43567,6.764,396,95,302,0,94,95,40381,3394,0x10395499f6edf232,1499.0,3.69531,0,True,0.25,default
+e5,QB,ghj+ghj (order1),ghj+ghj (order1),ds2,7,0.1,uniform,1.0,0.25,random,15,1,13.0668,12.8675,16.088,1233,950,301,0,932,950,39544,3394,0x10395499f6edf232,999.0,3.69531,0,True,0.25,default
+e5,QB,inlj+inlj (order1),inlj+inlj (order1),ds2,7,0.1,uniform,1.0,0.25,random,15,1,17.1004,16.9537,17.8341,15760,97,9039,6624,97,97,58737,3394,0x10395499f6edf232,41146.2,3.69531,0,True,0.25,default
+e5,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds3,7,0.1,uniform,1.0,0.5,random,15,2,19.107,17.986,20.0604,1328,77,1251,0,77,77,14457,1460,0x52fc1407c8ee3060,1285.0,3.69531,0,True,0.5,default
+e5,QB,smj+smj (order1),smj+smj (order1),ds3,7,0.1,uniform,1.0,0.5,random,15,2,6.4545,6.287,6.68446,394,95,302,0,92,95,40385,1460,0x52fc1407c8ee3060,1499.0,3.69531,0,True,0.5,default
+e5,QB,ghj+ghj (order1),ghj+ghj (order1),ds3,7,0.1,uniform,1.0,0.5,random,15,2,13.37,12.8918,13.9119,1238,955,301,0,937,955,39543,1460,0x52fc1407c8ee3060,999.0,3.69531,0,True,0.5,default
+e5,QB,inlj+inlj (order1),inlj+inlj (order1),ds3,7,0.1,uniform,1.0,0.5,random,15,2,16.9818,16.8406,18.2811,15759,97,9037,6625,97,97,58753,1460,0x52fc1407c8ee3060,41146.2,3.69531,0,True,0.5,default
+e5,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds4,7,0.1,uniform,1.0,0.75,random,15,3,18.0897,17.7246,18.2291,1321,70,1251,0,70,70,12993,1313,0x9122fe2ab118e2a0,1285.0,2.95624,0,True,0.75,default
+e5,QB,smj+smj (order1),smj+smj (order1),ds4,7,0.1,uniform,1.0,0.75,random,15,3,6.45554,6.13012,6.61158,387,89,302,0,85,89,38735,1313,0x9122fe2ab118e2a0,1499.0,2.95624,0,True,0.75,default
+e5,QB,ghj+ghj (order1),ghj+ghj (order1),ds4,7,0.1,uniform,1.0,0.75,random,15,3,13.7318,13.3035,18.2303,1231,948,301,0,930,948,37893,1313,0x9122fe2ab118e2a0,999.0,2.95624,0,True,0.75,default
+e5,QB,inlj+inlj (order1),inlj+inlj (order1),ds4,7,0.1,uniform,1.0,0.75,random,15,3,18.9808,17.8169,19.3613,15802,143,9036,6623,143,143,56260,1313,0x9122fe2ab118e2a0,41146.2,2.95624,0,True,0.75,default
+e5,QB,bnlj+bnlj (order1),bnlj+bnlj (order1),ds5,7,0.1,uniform,1.0,1.0,random,15,4,17.4699,16.2761,17.9144,1320,69,1251,0,69,69,12652,856,0xef1a5d59d236d69f,1285.0,2.95624,0,True,1.0,default
+e5,QB,smj+smj (order1),smj+smj (order1),ds5,7,0.1,uniform,1.0,1.0,random,15,4,6.05271,5.96625,6.25687,381,86,302,0,79,86,38324,856,0xef1a5d59d236d69f,1499.0,2.95624,0,True,1.0,default
+e5,QB,ghj+ghj (order1),ghj+ghj (order1),ds5,7,0.1,uniform,1.0,1.0,random,15,4,12.3287,12.2539,12.9908,1236,952,301,0,935,952,37473,856,0xef1a5d59d236d69f,999.0,2.95624,0,True,1.0,default
+e5,QB,inlj+inlj (order1),inlj+inlj (order1),ds5,7,0.1,uniform,1.0,1.0,random,15,4,16.8827,16.8097,19.1774,15803,145,9035,6623,145,145,55689,856,0xef1a5d59d236d69f,41146.2,2.95624,0,True,1.0,default

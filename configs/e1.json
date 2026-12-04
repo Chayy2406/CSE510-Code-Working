@@ -1,18 +1,518 @@
 {
   "experiment": "e1",
-  "description": "How big is the cost spread between plans across table sizes? (QA, vary scale)",
-  "query": "qa",
-  "repeats": 5,
+  "description": "How diverse is the plan-space cost spread across table sizes? QA/QB/QC/QD, all four methods (bnlj/smj/ghj/inlj), both join orders (QB/QC/QD), vary scale.",
+  "repeats": 3,
   "x_field": "scale",
   "x_label": "Scale factor",
-  "dataset_defaults": {"seed": 7, "key_dist": "uniform", "zipf_theta": 1.0, "corr": 0.0, "order": "random"},
-  "query_defaults": {"buffer_pages": 15, "rmin": 4, "dmin": 100},
-  "methods": ["bnlj", "smj", "ghj", "inlj"],
+  "dataset_defaults": {
+    "seed": 7,
+    "key_dist": "uniform",
+    "zipf_theta": 1.0,
+    "corr": 0.0,
+    "order": "random"
+  },
+  "query_defaults": {
+    "buffer_pages": 15,
+    "rmin": 4,
+    "dmin": 100,
+    "amax": 60,
+    "color": 0,
+    "d1": 1,
+    "d2": 365,
+    "h": 0
+  },
   "points": [
-    {"scale": 0.02},
-    {"scale": 0.05},
-    {"scale": 0.1},
-    {"scale": 0.2},
-    {"scale": 0.4}
+    {
+      "query": "qa",
+      "scale": 0.02,
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ]
+    },
+    {
+      "query": "qb",
+      "scale": 0.02,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.02,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.02,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qb",
+      "scale": 0.02,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.02,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.02,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qa",
+      "scale": 0.05,
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ]
+    },
+    {
+      "query": "qb",
+      "scale": 0.05,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.05,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.05,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qb",
+      "scale": 0.05,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.05,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.05,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qa",
+      "scale": 0.1,
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ]
+    },
+    {
+      "query": "qb",
+      "scale": 0.1,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.1,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.1,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qb",
+      "scale": 0.1,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.1,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.1,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qa",
+      "scale": 0.2,
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ]
+    },
+    {
+      "query": "qb",
+      "scale": 0.2,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.2,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.2,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qb",
+      "scale": 0.2,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.2,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.2,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qa",
+      "scale": 0.3,
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ]
+    },
+    {
+      "query": "qb",
+      "scale": 0.3,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.3,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.3,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qb",
+      "scale": 0.3,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.3,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.3,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qa",
+      "scale": 0.4,
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ]
+    },
+    {
+      "query": "qb",
+      "scale": 0.4,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.4,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.4,
+      "join_order": "order1",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qb",
+      "scale": 0.4,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qc",
+      "scale": 0.4,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    },
+    {
+      "query": "qd",
+      "scale": 0.4,
+      "join_order": "order2",
+      "methods": [
+        "bnlj",
+        "smj",
+        "ghj",
+        "inlj"
+      ],
+      "pushdown": "both"
+    }
   ]
 }

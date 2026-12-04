@@ -1,0 +1,19 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,node distance=3.5mm and 5mm,
+ box/.style={draw,rounded corners=1pt,minimum height=5.2mm,align=center,inner sep=2pt},
+ arr/.style={-{Latex[length=1.6mm]},thin}]
+\node[box] (cfg) {Query template\\+ flags / JSON};
+\node[box,right=of cfg] (pb) {Plan builder\\(\texttt{PlanNode} tree)};
+\node[box,right=of pb] (op) {Operator tree\\Open/Next/Close};
+\node[box,below=of op] (bp) {Buffer pool (LRU)\\I/O counters};
+\node[box,below=of pb] (ce) {Cost estimator\\+ catalog stats};
+\node[box,below=of cfg] (or) {SQLite oracle\\(same SQL)};
+\node[box,right=6mm of op] (sk) {Sink\\rows, checksum};
+\node[box,below=of bp,xshift=0mm,yshift=1mm] (dm) {Disk manager (\texttt{pread}/\texttt{pwrite}), 4 KB pages};
+\draw[arr] (cfg)--(pb); \draw[arr] (pb)--(op); \draw[arr] (op)--(bp); \draw[arr] (bp)--(dm);
+\draw[arr] (op)--(sk); \draw[arr,dashed] (pb)--(ce); \draw[arr,dashed] (sk) |- (or.east |- or.east);
+\end{tikzpicture}
+\end{document}

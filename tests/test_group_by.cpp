@@ -95,7 +95,7 @@ TEST_MAIN_BEGIN
 
   int plan_count = 0;
   for (const std::string& order : {"order1", "order2"}) {
-    for (bool pushdown : {true, false}) {
+    for (const std::string& pushdown : {"off", "left", "right", "both"}) {
       for (const std::string& method1 : {"bnlj", "smj", "ghj", "inlj"}) {
         for (const std::string& method2 : {"bnlj", "smj", "ghj", "inlj"}) {
           ++plan_count;
